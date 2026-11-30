@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import textwrap
 from pathlib import Path
 
@@ -316,9 +317,9 @@ def build_header() -> None:
     b += chip_row(572, 306, PROFILE["chips"], False, 15, 40, 12)
 
     b += text(32, 374, "DATA  →  LLM  →  API", 11.5, MUTED, 500, MONO, letter=1.6)
-    b += text(1552, 374, "BUILD  ·  INTEGRATE  ·  AUTOMATE", 11.5, MUTED, 500, MONO, "end", letter=1.4)
+    b += text(1552, 374, "RETRIEVE  ·  REASON  ·  ACT", 11.5, MUTED, 500, MONO, "end", letter=1.4)
 
-    write("header.svg", svg(w, h, b, defs, "Uvarajan D — AI Integration and Automation Engineer"))
+    write("header.svg", svg(w, h, b, defs, "Uvarajan D — AI Engineer"))
 
 
 # ── divider & labels ──────────────────────────────────────────────────────────
@@ -349,11 +350,12 @@ def build_label(index: str, title: str, right: str) -> str:
 def build_labels() -> None:
     labels = [
         ("whoami", "01", "WHOAMI", "IDENTITY  /  FOCUS"),
-        ("capabilities", "02", "WHAT I BUILD", "INTEGRATE  /  AUTOMATE  /  DESIGN"),
-        ("architecture", "03", "SYSTEM ARCHITECTURE", "REQUEST LIFECYCLE"),
-        ("stack", "04", "TECH STACK", "TOOLS I ACTUALLY USE"),
-        ("telemetry", "05", "GITHUB TELEMETRY", "TOTAL  /  CURRENT  /  LONGEST"),
-        ("activity", "06", "ACTIVITY MATRIX", "CONTRIBUTION ACTIVITY  /  SNAKE"),
+        ("capabilities", "02", "WHAT I BUILD", "LLMs  /  RAG  /  AGENTS"),
+        ("projects", "03", "SELECTED PROJECTS", "SHIPPED  /  END TO END"),
+        ("architecture", "04", "SYSTEM ARCHITECTURE", "REQUEST LIFECYCLE"),
+        ("stack", "05", "TECH STACK", "TOOLS I ACTUALLY USE"),
+        ("telemetry", "06", "GITHUB TELEMETRY", "TOTAL  /  CURRENT  /  LONGEST"),
+        ("activity", "07", "ACTIVITY MATRIX", "CONTRIBUTION ACTIVITY  /  SNAKE"),
     ]
     for slug, index, title, right in labels:
         write(f"label-{slug}.svg", build_label(index, title, right))
@@ -455,6 +457,12 @@ def build_capabilities() -> None:
     w, h = 1200, 344
     b = ""
     icons = [icon_spark, icon_flow, icon_layers]
+    # Long titles wrap onto two lines at " & "; shift every card so subtitles stay aligned.
+    titles = [
+        cap["title"].replace(" & ", " &\n", 1).split("\n") if len(cap["title"]) > 24 else [cap["title"]]
+        for cap in PROFILE["capabilities"]
+    ]
+    shift = 26 * (max(len(t) for t in titles) - 1)
     for i, cap in enumerate(PROFILE["capabilities"]):
         x = i * 408
         b += rect(x, 4, 384, 332, 14, "url(#panel)", SLATE_700, 1.2)
@@ -462,16 +470,17 @@ def build_capabilities() -> None:
         b += text(x + 24, 44, cap["index"], 12, AMBER, 600, MONO, letter=1.5)
         b += text(x + 58, 44, "CAPABILITY", 9.5, FAINT, 500, MONO, letter=1.4)
         b += icons[i](x + 344, 38, AMBER if i == 0 else MUTED)
-        b += text(x + 24, 86, cap["title"], 20, TEXT, 700, SANS, letter=1.1)
-        b += text(x + 24, 114, cap["subtitle"], 12.5, MUTED, 400, SANS)
-        b += line(x + 24, 132, x + 360, 132, SLATE_600, 0.8, "2 6", 0.8)
-        yy = 164
+        for k, part in enumerate(titles[i]):
+            b += text(x + 24, 86 + k * 26, part, 20, TEXT, 700, SANS, letter=1.1)
+        b += text(x + 24, 114 + shift, cap["subtitle"], 12.5, MUTED, 400, SANS)
+        b += line(x + 24, 132 + shift, x + 360, 132 + shift, SLATE_600, 0.8, "2 6", 0.8)
+        yy = 162 + shift
         for bullet in cap["bullets"]:
             b += f'<circle cx="{x + 29}" cy="{yy - 4}" r="2.6" fill="{AMBER}"/>'
             b += text(x + 42, yy, bullet, 12.8, TEXT_SOFT, 400, SANS)
-            yy += 27
+            yy += 26
         b += chip_row(x + 24, 290, cap["tags"], i == 0, 11, 30, 8)
-    write("capabilities.svg", svg(w, h, b, base_defs(w, h, 250, 160, 420), "Three capabilities: AI integration, automation, backend and system design"))
+    write("capabilities.svg", svg(w, h, b, base_defs(w, h, 250, 160, 420), "Three capabilities: LLM applications and benchmark design, RAG and agents, production AI systems"))
 
 
 # ── architecture ──────────────────────────────────────────────────────────────
@@ -481,7 +490,7 @@ def build_architecture() -> None:
     b += rect(0, 0, w, 44, 14, NAVY_900)
     b += rect(0, 30, w, 14, 0, NAVY_900)
     b += text(28, 28, "REQUEST LIFECYCLE", 11, AMBER, 600, MONO, letter=2.2)
-    b += text(300, 28, "//  AI-AUGMENTED BACKEND", 10, FAINT, 500, MONO, letter=1.2)
+    b += text(300, 28, "//  PRODUCTION AI PIPELINE", 10, FAINT, 500, MONO, letter=1.2)
     b += text(1172, 28, "SYNC EDGE  ·  ASYNC CORE", 9.5, MUTED, 500, MONO, "end", letter=1.2)
 
     nodes = [
@@ -590,64 +599,61 @@ def build_project_card(project: dict) -> None:
 
 
 # ── stack marquee ─────────────────────────────────────────────────────────────
+ICONS = ROOT / "scripts" / "icons"
+
+# Brand colours; dark marks fall back to light text so they read on navy.
+BRAND = {
+    "groq": "#F55036", "gemini": "#8E75FF", "meta": "#0081FB", "huggingface": "#FFD21E",
+    "pytorch": "#EE4C2C", "tensorflow": "#FF6F00", "python": "#4B8BBE", "fastapi": "#009688",
+    "postgresql": "#5A8FE0", "mongodb": "#47A248", "sqlite": "#4AA3DF", "redis": "#FF4438",
+    "celery": "#7FBF4D", "supabase": "#3FCF8E", "neon": "#00E599", "docker": "#2496ED",
+    "git": "#F05032", "githubactions": "#2088FF", "react": "#61DAFB", "qt": "#41CD52",
+}
+
+
+def icon_paths(slug: str) -> tuple[str, str]:
+    """Return (path data list joined, fill-rule) from a 24x24 icon file."""
+    raw = (ICONS / f"{slug}.svg").read_text(encoding="utf-8")
+    paths = re.findall(r'<path[^>]*\sd="([^"]+)"', raw)
+    rule = "evenodd" if 'fill-rule="evenodd"' in raw else "nonzero"
+    return paths, rule
+
+
+def icon_tile(x: float, y: float, slug: str, name: str, size: float = 64) -> str:
+    paths, rule = icon_paths(slug)
+    color = BRAND.get(slug, TEXT_SOFT)
+    glyph = 30
+    scale = glyph / 24
+    ox, oy = x + (size - glyph) / 2, y + (size - glyph) / 2
+    body = f"<g><title>{esc(name)}</title>"
+    body += rect(x, y, size, size, 14, "#121A2A", SLATE_600, 1)
+    body += (
+        f'<g transform="translate({n(ox)} {n(oy)}) scale({n(scale)})" fill="{color}" fill-rule="{rule}">'
+        + "".join(f'<path d="{d}"/>' for d in paths)
+        + "</g></g>"
+    )
+    return body
+
+
 def build_stack() -> None:
-    w, h = 1200, 300
+    w, row_h, tile, pitch = 1200, 118, 60, 96
+    rows = PROFILE["stack"]
+    h = 24 + len(rows) * row_h
     b = rect(0, 0, w, h, 14, "#0C121C", SLATE_700, 1.2)
-    defs = base_defs(w, h, 200, 150, 420) + f"""
-<clipPath id="viewport"><rect x="196" y="0" width="984" height="{h}" rx="0"/></clipPath>
-<linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0">
-  <stop offset="0" stop-color="{INK_850}" stop-opacity="1"/><stop offset="1" stop-color="{INK_850}" stop-opacity="0"/>
-</linearGradient>
-<linearGradient id="fadeR" x1="0" y1="0" x2="1" y2="0">
-  <stop offset="0" stop-color="{INK_850}" stop-opacity="0"/><stop offset="1" stop-color="{INK_850}" stop-opacity="1"/>
-</linearGradient>
-<style>
-  .left {{ animation: left 34s linear infinite; }}
-  .right {{ animation: right 40s linear infinite; }}
-  @keyframes left {{ to {{ transform: translateX(-{0}px); }} }}
-  @keyframes right {{ from {{ transform: translateX(-{0}px); }} to {{ transform: translateX(0); }} }}
-</style>
-"""
-    # We patch the keyframe distance per row after computing widths.
-    row_css = []
-    for i, (label, items) in enumerate(PROFILE["stack"]):
-        y = 26 + i * 88
-        b += text(26, y + 26, label.split(" / ")[0], 10.5, AMBER, 600, MONO, letter=1.3)
-        b += text(26, y + 46, "/ " + label.split(" / ")[1], 9.6, MUTED, 500, MONO, letter=1.0)
-        b += line(176, y + 4, 176, y + 64, SLATE_700, 0.9)
-        b += line(196, y + 80, 1176, y + 80, SLATE_700, 0.7, "2 7", 0.5)
-
-        # build one group
-        group = ""
-        gx = 0
-        for j, item in enumerate(items):
-            part, width = chip(gx, y + 16, item, j % 5 == 0, 11.5, 33)
-            group += part
-            gx += width + 12
-        total = gx - 12
-        # repeat group enough times to exceed viewport twice
-        copies = max(2, int(1960 / max(total, 1)) + 1)
-        content = "".join(f'<g transform="translate({n(k * total)},0)">{group}</g>' for k in range(copies))
-        direction = "right" if i == 1 else "left"
-        b += f'<g clip-path="url(#viewport)"><g class="{direction}">{content}</g></g>'
-        row_css.append((direction, total))
-
-    # css per row (classes are shared; use nth-child selectors instead)
-    # Rebuild with per-row animation names to keep distances exact.
-    # (The loop above already emitted classes; override style with row-specific classes.)
-    b = b.replace('class="left"', 'class="row1"', 1).replace('class="right"', 'class="row2"', 1).replace('class="left"', 'class="row3"', 1)
-    total1, total2, total3 = row_css[0][1], row_css[1][1], row_css[2][1]
-    css = f"""<style>
-  .row1 {{ animation: row1 {max(26, total1 / 26):.1f}s linear infinite; }}
-  .row2 {{ animation: row2 {max(28, total2 / 24):.1f}s linear infinite; }}
-  .row3 {{ animation: row3 {max(26, total3 / 25):.1f}s linear infinite; }}
-  @keyframes row1 {{ to {{ transform: translateX(-{n(total1)}px); }} }}
-  @keyframes row2 {{ from {{ transform: translateX(-{n(total2)}px); }} to {{ transform: translateX(0); }} }}
-  @keyframes row3 {{ to {{ transform: translateX(-{n(total3)}px); }} }}
-</style>"""
-    b += rect(196, 0, 46, h, 0, "url(#fadeL)")
-    b += rect(1130, 0, 46, h, 0, "url(#fadeR)")
-    write("stack-marquee.svg", svg(w, h, b, defs + css, "Technology stack marquee"))
+    for i, (label, items) in enumerate(rows):
+        y = 22 + i * row_h
+        head, tail = label.split(" / ")
+        b += text(26, y + 34, head, 10.5, AMBER, 600, MONO, letter=1.3)
+        b += text(26, y + 54, "/ " + tail, 9.6, MUTED, 500, MONO, letter=1.0)
+        b += line(186, y + 2, 186, y + tile + 20, SLATE_700, 0.9)
+        for j, (slug, name) in enumerate(items):
+            tx = 212 + j * pitch + (pitch - tile) / 2
+            b += icon_tile(tx, y, slug, name, tile)
+            b += text(tx + tile / 2, y + tile + 18, name, 10, TEXT_SOFT, 500, MONO, "middle")
+        if i < len(rows) - 1:
+            b += line(212, y + row_h - 12, 1176, y + row_h - 12, SLATE_700, 0.7, "2 7", 0.5)
+    names = ", ".join(name for _, items in rows for _, name in items)
+    write("stack-icons.svg", svg(w, h, b, base_defs(w, h, 200, 150, 420), f"Tech stack: {names}"))
 
 
 # ── footer ────────────────────────────────────────────────────────────────────
@@ -657,15 +663,17 @@ def build_footer() -> None:
     b += line(0, 2, 1200, 2, "url(#lineGrad)", 1.4)
     b += rect(580, 0, 40, 4, 2, AMBER)
     for x, dx in [(24, 1), (1176, -1)]:
-        b += f'<path d="M {x} 120 L {x} 100 L {x + dx*10} 100 L {x + dx*10} 92 L {x + dx*20} 92 L {x + dx*20} 80" fill="none" stroke="{AMBER}" stroke-width="1.3" opacity="0.5"/>'
+        b += f'<path d="M {x} 103 L {x} 83 L {x + dx*10} 83 L {x + dx*10} 75 L {x + dx*20} 75 L {x + dx*20} 63" fill="none" stroke="{AMBER}" stroke-width="1.3" opacity="0.5"/>'
     b += text(600, 48, PROFILE["name"].upper(), 25, TEXT, 700, SANS, "middle", letter=3.5)
-    b += text(600, 74, "[ AI INTEGRATION  ·  AUTOMATION  ·  BACKEND  ·  SYSTEM DESIGN ]", 11, AMBER, 600, MONO, "middle", letter=1.2)
+    b += text(600, 74, "[ AI ENGINEER  ·  LLM APPLICATIONS  ·  RAG  ·  AGENTS ]", 11, AMBER, 600, MONO, "middle", letter=1.2)
     b += text(600, 98, "DATA  →  LLM  →  API", 9.5, MUTED, 500, MONO, "middle", letter=1.6)
-    b += f'<circle cx="468" cy="116" r="3" fill="{AMBER}" class="pulse"/>'
-    b += text(480, 120, "github.com/UVARAJAND", 9.6, TEXT_SOFT, 500, MONO)
-    b += text(600, 120, "·", 9.6, FAINT, 500, MONO, "middle")
-    b += text(720, 120, "uvarajan-d.vercel.app", 9.6, TEXT_SOFT, 500, MONO)
-    b += text(600, 148, "BUILT FOR RELIABLE SYSTEMS  //  2026", 9.5, MUTED, 500, MONO, "middle", letter=1.2)
+    # One centred text run so the link row stays balanced whatever the link lengths.
+    b += (
+        f'<text x="600" y="121" text-anchor="middle" xml:space="preserve" font-family="{MONO}" font-size="9.6" font-weight="500" fill="{TEXT_SOFT}">'
+        f'<tspan fill="{AMBER}" class="pulse">●</tspan>  github.com/UVARAJAND'
+        f'<tspan fill="{FAINT}">   ·   </tspan>uvarajan-d.vercel.app</text>'
+    )
+    b += text(600, 148, "BUILT FOR PRODUCTION AI  //  2026", 9.5, MUTED, 500, MONO, "middle", letter=1.2)
     css = "<style>.pulse{animation:pulse 2.6s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}</style>"
     write("footer.svg", svg(w, h, b, base_defs(w, h, 600, 80, 420) + css, "Footer"))
 
@@ -723,11 +731,55 @@ def build_buttons() -> None:
 
 
 # ── README ────────────────────────────────────────────────────────────────────
+STREAK_URL = (
+    "https://streak-stats.demolab.com/?user=UVARAJAND"
+    "&background=0C121C&border=26324A&stroke=26324A&ring=FFB224&fire=FFB224"
+    "&currStreakNum=E8ECF4&sideNums=E8ECF4&currStreakLabel=FFB224"
+    "&sideLabels=98A5B8&dates=566277&date_format=M%20j%5B%2C%20Y%5D"
+)
+
+
+def project_cell(project: dict) -> str:
+    links = f'<a href="{project["url"]}"><b>Repository →</b></a>'
+    if project.get("demo"):
+        links += f' &nbsp;·&nbsp; <a href="{project["demo"]}"><b>Demo video →</b></a>'
+    bullets = "\n".join(
+        f"<li><b>{esc(title)}</b> — {esc(body)}</li>" for title, body in project["highlights"]
+    )
+    logo = ""
+    if project.get("image"):
+        logo = (
+            f'<p align="center"><a href="{project["url"]}"><img src="{project["image"]}" '
+            f'height="150" alt="{esc(project["title"])} logo"/></a></p>\n'
+        )
+    return f"""<td width="50%" valign="top">
+
+{logo}
+<h3><a href="{project['url']}">{esc(project['title'])}</a></h3>
+<p><sub><b>{esc(project['eyebrow'].upper())}</b></sub></p>
+
+<p>{esc(project['summary'])}</p>
+
+<ul>
+{bullets}
+</ul>
+
+<p>{links}</p>
+
+</td>"""
+
+
+def build_projects_table() -> str:
+    cells = "\n".join(project_cell(p) for p in PROFILE["projects"])
+    return f"<table>\n<tr>\n{cells}\n</tr>\n</table>"
+
+
 def build_readme() -> None:
     links = PROFILE["links"]
+    projects = build_projects_table()
 
     readme = f"""<div align="center">
-  <img src="./assets/header.svg" width="100%" alt="Uvarajan D — AI Integration and Automation Engineer, Backend Developer, System Design"/>
+  <img src="./assets/header.svg" width="100%" alt="Uvarajan D — AI Engineer &amp; Integration Engineer: LLM systems, RAG and agents"/>
 </div>
 
 <br/>
@@ -736,7 +788,7 @@ def build_readme() -> None:
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/ticker.svg"/>
     <source media="(prefers-color-scheme: light)" srcset="./assets/ticker-light.svg"/>
-    <img src="./assets/ticker.svg" width="100%" alt="Integrating LLMs, automating pipelines and designing backends"/>
+    <img src="./assets/ticker.svg" width="100%" alt="Building LLM products, RAG pipelines and agentic workflows"/>
   </picture>
 </div>
 
@@ -767,7 +819,15 @@ def build_readme() -> None:
 
 <br/>
 
-<div align="center"><img src="./assets/capabilities.svg" width="100%" alt="Capabilities: AI integration, automation, backend and system design"/></div>
+<div align="center"><img src="./assets/capabilities.svg" width="100%" alt="Capabilities: LLM applications and benchmark design, RAG and agents, production AI systems"/></div>
+
+<br/>
+
+<div align="center"><img src="./assets/label-projects.svg" width="100%" alt="Selected projects"/></div>
+
+<br/>
+
+{projects}
 
 <br/>
 
@@ -775,9 +835,9 @@ def build_readme() -> None:
 
 <br/>
 
-<div align="center"><img src="./assets/architecture.svg" width="100%" alt="Architecture: client to FastAPI to queue to AI layer to data layer, with a reliability layer"/></div>
+<div align="center"><img src="./assets/architecture.svg" width="100%" alt="Production AI pipeline: client to FastAPI to queue to AI layer to data layer, with a reliability layer"/></div>
 
-> **How I think about it:** validate at the edge, enqueue the slow work, isolate every AI provider behind a contract, make retries idempotent, persist the result, and instrument the whole path.
+> **How I ship AI:** validate at the edge, enqueue the slow model calls, ground answers in retrieved context, isolate every LLM provider behind a contract with fallbacks, make retries idempotent, and evaluate and instrument the whole path.
 
 <br/>
 
@@ -785,7 +845,7 @@ def build_readme() -> None:
 
 <br/>
 
-<div align="center"><img src="./assets/stack-marquee.svg" width="100%" alt="Technology stack"/></div>
+<div align="center"><img src="./assets/stack-icons.svg" width="100%" alt="Tech stack: OpenAI, Groq, Gemini, Llama, Ollama, LangGraph, Hugging Face, PyTorch, TensorFlow, Python, FastAPI, Flask, PostgreSQL, MongoDB, SQLite, Redis, Celery, Supabase, Neon, Docker, Git, GitHub, GitHub Actions, JWT, React, PyQt"/></div>
 
 <br/>
 
@@ -794,7 +854,7 @@ def build_readme() -> None:
 <br/>
 
 <div align="center">
-  <img src="https://camo.githubusercontent.com/a7755dbf4f2aaa452c59acf609a119cc114ed749dc4c929bcb2511162bea2167/68747470733a2f2f6769746875622d726561646d652d73747265616b2d73746174732e6865726f6b756170702e636f6d2f3f757365723d55564152414a414e442673686f775f69636f6e733d747275652662675f636f6c6f723d303030303030267469746c655f636f6c6f723d33386236666626746578745f636f6c6f723d6666666666662669636f6e5f636f6c6f723d3338623666662663616368655f6275737465723d3132333435" width="495" alt="GitHub streak stats: total contributions, current streak, longest streak"/>
+  <img src="{STREAK_URL}" width="600" alt="GitHub streak stats: total contributions, current streak, longest streak"/>
 </div>
 
 <br/>
@@ -815,7 +875,7 @@ def build_readme() -> None:
 
 <br/>
 
-<div align="center"><img src="./assets/footer.svg" width="100%" alt="Uvarajan D — AI integration, automation, backend, system design"/></div>
+<div align="center"><img src="./assets/footer.svg" width="100%" alt="Uvarajan D — AI Engineer: LLM applications, RAG, agents"/></div>
 """
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
     print(f"  README.md  ({len(readme) / 1024:.1f} KB)")

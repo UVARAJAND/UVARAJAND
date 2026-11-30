@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/header.svg" width="100%" alt="Uvarajan D — AI Integration and Automation Engineer, Backend Developer, System Design"/>
+  <img src="./assets/header.svg" width="100%" alt="Uvarajan D — AI Engineer &amp; Integration Engineer: LLM systems, RAG and agents"/>
 </div>
 
 <br/>
@@ -8,7 +8,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/ticker.svg"/>
     <source media="(prefers-color-scheme: light)" srcset="./assets/ticker-light.svg"/>
-    <img src="./assets/ticker.svg" width="100%" alt="Integrating LLMs, automating pipelines and designing backends"/>
+    <img src="./assets/ticker.svg" width="100%" alt="Building LLM products, RAG pipelines and agentic workflows"/>
   </picture>
 </div>
 
@@ -39,7 +39,57 @@
 
 <br/>
 
-<div align="center"><img src="./assets/capabilities.svg" width="100%" alt="Capabilities: AI integration, automation, backend and system design"/></div>
+<div align="center"><img src="./assets/capabilities.svg" width="100%" alt="Capabilities: LLM applications and benchmark design, RAG and agents, production AI systems"/></div>
+
+<br/>
+
+<div align="center"><img src="./assets/label-projects.svg" width="100%" alt="Selected projects"/></div>
+
+<br/>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<p align="center"><a href="https://github.com/UVARAJAND/Observe-AI---AI-Proctoring-and-Examination-Platform"><img src="./assets/project-observe.png" height="150" alt="Observe AI logo"/></a></p>
+
+<h3><a href="https://github.com/UVARAJAND/Observe-AI---AI-Proctoring-and-Examination-Platform">Observe AI</a></h3>
+<p><sub><b>AI PROCTORING &amp; EXAMINATION PLATFORM</b></sub></p>
+
+<p>A multi-service assessment platform: web and secure desktop clients, adaptive LLM-generated exams, sandboxed code execution and an automated report pipeline.</p>
+
+<ul>
+<li><b>Adaptive JIT exams</b> — an LLM generates and grades questions live and adjusts difficulty per candidate</li>
+<li><b>LangGraph question morphing</b> — equivalent but varied question sets, with validation, retry and dedup</li>
+<li><b>Secure desktop proctoring</b> — PyQt6 lockdown client with anti-tamper checks, audio/video/process telemetry and HMAC-signed evidence</li>
+<li><b>Docker code sandbox</b> — isolated compile and run with time, memory and output limits</li>
+<li><b>AI report pipeline</b> — Groq summaries with Gemini fallback, rendered to HTML/PDF reports</li>
+</ul>
+
+<p><a href="https://github.com/UVARAJAND/Observe-AI---AI-Proctoring-and-Examination-Platform"><b>Repository →</b></a> &nbsp;·&nbsp; <a href="https://drive.google.com/file/d/1xja1Q5mrVP9DZKmAbGbMpsCun8lYYzPz/view?usp=sharing"><b>Demo video →</b></a></p>
+
+</td>
+<td width="50%" valign="top">
+
+<p align="center"><a href="https://github.com/UVARAJAND/Autonomous-Legel-Entity-for-Contracts"><img src="./assets/project-alec.png" height="150" alt="ALEC logo"/></a></p>
+
+<h3><a href="https://github.com/UVARAJAND/Autonomous-Legel-Entity-for-Contracts">ALEC</a></h3>
+<p><sub><b>AUTONOMOUS LEGAL ENTITY FOR CONTRACTS</b></sub></p>
+
+<p>An agentic legal platform that unifies contract risk analysis, summarization, company diligence and autonomous drafting in one system.</p>
+
+<ul>
+<li><b>Clause-level risk analysis</b> — BERT-large classifier with SHAP explanations; high-risk clauses are flagged and rewritten</li>
+<li><b>Contract summarization</b> — chunked, risk-aware summaries that keep the legal intent</li>
+<li><b>Company diligence</b> — real-time profiles from OpenCorporates, SerpAPI, AlphaVantage and NewsAPI</li>
+<li><b>Autonomous drafting</b> — template-guided and agent-driven drafting, counterparty negotiation and signing, on LLaMA 3.3 70B with RAG</li>
+</ul>
+
+<p><a href="https://github.com/UVARAJAND/Autonomous-Legel-Entity-for-Contracts"><b>Repository →</b></a></p>
+
+</td>
+</tr>
+</table>
 
 <br/>
 
@@ -47,9 +97,9 @@
 
 <br/>
 
-<div align="center"><img src="./assets/architecture.svg" width="100%" alt="Architecture: client to FastAPI to queue to AI layer to data layer, with a reliability layer"/></div>
+<div align="center"><img src="./assets/architecture.svg" width="100%" alt="Production AI pipeline: client to FastAPI to queue to AI layer to data layer, with a reliability layer"/></div>
 
-> **How I think about it:** validate at the edge, enqueue the slow work, isolate every AI provider behind a contract, make retries idempotent, persist the result, and instrument the whole path.
+> **How I ship AI:** validate at the edge, enqueue the slow model calls, ground answers in retrieved context, isolate every LLM provider behind a contract with fallbacks, make retries idempotent, and evaluate and instrument the whole path.
 
 <br/>
 
@@ -57,7 +107,7 @@
 
 <br/>
 
-<div align="center"><img src="./assets/stack-marquee.svg" width="100%" alt="Technology stack"/></div>
+<div align="center"><img src="./assets/stack-icons.svg" width="100%" alt="Tech stack: OpenAI, Groq, Gemini, Llama, Ollama, LangGraph, Hugging Face, PyTorch, TensorFlow, Python, FastAPI, Flask, PostgreSQL, MongoDB, SQLite, Redis, Celery, Supabase, Neon, Docker, Git, GitHub, GitHub Actions, JWT, React, PyQt"/></div>
 
 <br/>
 
@@ -66,7 +116,7 @@
 <br/>
 
 <div align="center">
-  <img src="https://camo.githubusercontent.com/a7755dbf4f2aaa452c59acf609a119cc114ed749dc4c929bcb2511162bea2167/68747470733a2f2f6769746875622d726561646d652d73747265616b2d73746174732e6865726f6b756170702e636f6d2f3f757365723d55564152414a414e442673686f775f69636f6e733d747275652662675f636f6c6f723d303030303030267469746c655f636f6c6f723d33386236666626746578745f636f6c6f723d6666666666662669636f6e5f636f6c6f723d3338623666662663616368655f6275737465723d3132333435" width="495" alt="GitHub streak stats: total contributions, current streak, longest streak"/>
+  <img src="https://streak-stats.demolab.com/?user=UVARAJAND&background=0C121C&border=26324A&stroke=26324A&ring=FFB224&fire=FFB224&currStreakNum=E8ECF4&sideNums=E8ECF4&currStreakLabel=FFB224&sideLabels=98A5B8&dates=566277&date_format=M%20j%5B%2C%20Y%5D" width="600" alt="GitHub streak stats: total contributions, current streak, longest streak"/>
 </div>
 
 <br/>
@@ -87,4 +137,4 @@
 
 <br/>
 
-<div align="center"><img src="./assets/footer.svg" width="100%" alt="Uvarajan D — AI integration, automation, backend, system design"/></div>
+<div align="center"><img src="./assets/footer.svg" width="100%" alt="Uvarajan D — AI Engineer: LLM applications, RAG, agents"/></div>

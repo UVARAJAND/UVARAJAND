@@ -1,9 +1,9 @@
 {
   "name": "Uvarajan D",
   "handle": "UVARAJAND",
-  "headline": "AI INTEGRATION & AUTOMATION ENGINEER",
-  "subheadline": "Backend Developer  /  System Design",
-  "tagline": "Building scalable products",
+  "headline": "AI ENGINEER & INTEGRATION ENGINEER",
+  "subheadline": "LLM Systems  /  RAG  /  Agents",
+  "tagline": "Building production AI systems",
   "location": "Cuddalore, India",
   "email": "uvarajandev@gmail.com",
   "links": {
@@ -13,121 +13,289 @@
     "email": "mailto:uvarajandev@gmail.com"
   },
   "typing_lines": [
-    "Integrating LLMs into production backends",
-    "Designing event-driven automation pipelines",
-    "FastAPI  ·  PostgreSQL  ·  Redis  ·  Celery",
-    "RAG  ·  Agentic workflows  ·  Tool calling",
-    "System design for AI-powered products"
+    "Building LLM-powered products end to end",
+    "RAG pipelines with grounded, cited answers",
+    "Agentic workflows  ·  Tool calling  ·  LangGraph",
+    "OpenAI  ·  Groq  ·  Gemini  ·  Llama  ·  Pinecone",
+    "Production AI on FastAPI, queues and evals"
   ],
   "chips": [
-    "Multi-tier architecture",
-    "API Development",
-    "LLM Integration",
-    "Multi-stack Integration"
+    "LLM Applications",
+    "RAG",
+    "AI Agents",
+    "Production AI APIs"
   ],
   "whoami": [
-    ["name", "Uvarajan D"],
-    ["role", "AI Integration & Automation Engineer"],
-    ["focus", "Backend Development / System Design"],
-    ["location", "Cuddalore, India"],
-    ["stack", "Python · FastAPI · PostgreSQL"],
-    ["building", "AI-powered products & automation"],
-    ["contact", "uvarajandev@gmail.com"],
-    ["status", "Open to AI / Backend roles"]
+    [
+      "name",
+      "Uvarajan D"
+    ],
+    [
+      "role",
+      "AI Engineer"
+    ],
+    [
+      "focus",
+      "LLM Applications / RAG / Agents"
+    ],
+    [
+      "location",
+      "Cuddalore, India"
+    ],
+    [
+      "stack",
+      "Python · LangGraph · FastAPI"
+    ],
+    [
+      "building",
+      "Production AI products"
+    ],
+    [
+      "contact",
+      "uvarajandev@gmail.com"
+    ],
+    [
+      "status",
+      "Open to AI Engineer roles"
+    ]
   ],
   "focus": [
-    "AI integration & LLM APIs",
-    "Workflow automation",
-    "Backend architecture",
-    "System design",
+    "LLM applications & APIs",
     "RAG & vector search",
-    "Reliable API contracts"
+    "Agentic workflows",
+    "Tool / function calling",
+    "Evaluation & guardrails",
+    "Production AI systems"
   ],
   "capabilities": [
     {
       "index": "01",
-      "title": "AI INTEGRATION",
-      "subtitle": "Connect models to products — not demos.",
+      "title": "LLM APPLICATIONS & BENCHMARK DESIGN",
+      "subtitle": "Turn models into products — not demos.",
       "bullets": [
-        "LLM APIs, streaming & fallbacks",
-        "RAG pipelines and vector search",
-        "Tool / function calling",
-        "Prompt, context & cost control"
+        "Multi-provider LLM APIs & fallbacks",
+        "Streaming & structured outputs",
+        "Prompt, context & cost control",
+        "Benchmark tasks, evals & guardrails"
       ],
-      "tags": ["OpenAI", "Groq", "Gemini", "Pinecone"]
+      "tags": [
+        "OpenAI",
+        "Groq",
+        "Gemini",
+        "Llama"
+      ]
     },
     {
       "index": "02",
-      "title": "AUTOMATION",
-      "subtitle": "Remove manual steps from the critical path.",
+      "title": "RAG & AGENTS",
+      "subtitle": "Grounded answers and agents that act.",
       "bullets": [
-        "Event and webhook pipelines",
-        "Queues and scheduled jobs",
-        "Idempotent, retry-safe workflows",
-        "Failure handling and alerts"
+        "Retrieval pipelines & embeddings",
+        "Vector search with cited context",
+        "Multi-agent orchestration",
+        "Tool / function calling"
       ],
-      "tags": ["Celery", "Redis", "Cron", "Webhooks"]
+      "tags": [
+        "LangGraph",
+        "Pinecone",
+        "RAG",
+        "Ollama"
+      ]
     },
     {
       "index": "03",
-      "title": "BACKEND & SYSTEM DESIGN",
-      "subtitle": "Services that stay correct under load.",
+      "title": "PRODUCTION AI SYSTEMS",
+      "subtitle": "AI services that stay correct under load.",
       "bullets": [
-        "API contracts, auth & validation",
-        "Data modeling and storage",
-        "Caching, scaling and isolation",
-        "Logs, metrics and observability"
+        "FastAPI services & API contracts",
+        "Async queues for long AI jobs",
+        "Idempotent, retry-safe workflows",
+        "Logs, metrics & observability"
       ],
-      "tags": ["FastAPI", "PostgreSQL", "Docker", "JWT"]
+      "tags": [
+        "FastAPI",
+        "Celery",
+        "PostgreSQL",
+        "Docker"
+      ]
     }
   ],
   "projects": [
     {
-      "index": "01",
-      "title": "OBSERVE AI",
-      "eyebrow": "FLAGSHIP  /  AGENTIC PROCTORING",
-      "tagline": "A multi-service assessment platform with adaptive AI generation, a secure desktop proctoring client and a report-publishing pipeline.",
-      "flow": [
-        ["React + PyQt6", "clients"],
-        ["FastAPI", "core API"],
-        ["LangGraph", "agent layer"],
-        ["Groq · Gemini", "LLM layer"]
+      "title": "Observe AI",
+      "eyebrow": "AI proctoring & examination platform",
+      "url": "https://github.com/UVARAJAND/Observe-AI---AI-Proctoring-and-Examination-Platform",
+      "demo": "https://drive.google.com/file/d/1xja1Q5mrVP9DZKmAbGbMpsCun8lYYzPz/view?usp=sharing",
+      "summary": "A multi-service assessment platform: web and secure desktop clients, adaptive LLM-generated exams, sandboxed code execution and an automated report pipeline.",
+      "highlights": [
+        [
+          "Adaptive JIT exams",
+          "an LLM generates and grades questions live and adjusts difficulty per candidate"
+        ],
+        [
+          "LangGraph question morphing",
+          "equivalent but varied question sets, with validation, retry and dedup"
+        ],
+        [
+          "Secure desktop proctoring",
+          "PyQt6 lockdown client with anti-tamper checks, audio/video/process telemetry and HMAC-signed evidence"
+        ],
+        [
+          "Docker code sandbox",
+          "isolated compile and run with time, memory and output limits"
+        ],
+        [
+          "AI report pipeline",
+          "Groq summaries with Gemini fallback, rendered to HTML/PDF reports"
+        ]
       ],
-      "chips": ["PostgreSQL / Neon", "Supabase", "Docker sandbox", "JWT + HMAC"],
-      "url": "https://github.com/UVARAJAND/Observe-AI---AI-Proctoring-and-Examination-Platform"
+      "image": "./assets/project-observe.png"
     },
     {
-      "index": "02",
       "title": "ALEC",
-      "eyebrow": "AUTONOMOUS LEGAL ENTITY FOR CONTRACTS",
-      "tagline": "An agentic contract platform covering clause-level risk analysis, summarization, company diligence and autonomous drafting.",
-      "flow": [
-        ["React", "interface"],
-        ["FastAPI", "services"],
-        ["BERT + SHAP", "risk / XAI"],
-        ["LLaMA 3.3 70B", "drafting"]
+      "eyebrow": "Autonomous Legal Entity for Contracts",
+      "url": "https://github.com/UVARAJAND/Autonomous-Legel-Entity-for-Contracts",
+      "summary": "An agentic legal platform that unifies contract risk analysis, summarization, company diligence and autonomous drafting in one system.",
+      "highlights": [
+        [
+          "Clause-level risk analysis",
+          "BERT-large classifier with SHAP explanations; high-risk clauses are flagged and rewritten"
+        ],
+        [
+          "Contract summarization",
+          "chunked, risk-aware summaries that keep the legal intent"
+        ],
+        [
+          "Company diligence",
+          "real-time profiles from OpenCorporates, SerpAPI, AlphaVantage and NewsAPI"
+        ],
+        [
+          "Autonomous drafting",
+          "template-guided and agent-driven drafting, counterparty negotiation and signing, on LLaMA 3.3 70B with RAG"
+        ]
       ],
-      "chips": ["MongoDB", "Pinecone", "RAG", "4 external APIs"],
-      "url": "https://github.com/UVARAJAND/Autonomous-Legel-Entity-for-Contracts"
-    },
-    {
-      "index": "03",
-      "title": "AGENTIC RAG",
-      "eyebrow": "KNOWLEDGE RETRIEVAL  /  GITA + YOGA SUTRAS",
-      "tagline": "A multi-agent retrieval system that answers domain questions with cited context, built and evaluated during the NYD Hackathon.",
-      "flow": [
-        ["FastAPI", "application"],
-        ["Pinecone", "vector search"],
-        ["Llama 3.3", "generation"],
-        ["SQLite", "sessions"]
-      ],
-      "chips": ["Sentence Transformers", "Ollama", "Groq", "46-question eval"],
-      "url": "https://github.com/UVARAJAND/AI-Powered-Knowledge-Retrieval-with-Agentic-RAG"
+      "image": "./assets/project-alec.png"
     }
   ],
   "stack": [
-    ["LANGUAGES / BACKEND", ["Python", "FastAPI", "Flask", "PostgreSQL", "MongoDB", "SQLite", "Redis", "Celery", "Docker", "Git"]],
-    ["AI / AUTOMATION", ["OpenAI", "Groq", "Gemini", "LangGraph", "RAG", "Pinecone", "Sentence Transformers", "Ollama", "Function Calling"]],
-    ["SYSTEMS / OPS", ["REST APIs", "Webhooks", "JWT", "HMAC", "Supabase", "Neon", "Cron", "Idempotency", "Observability"]]
+    [
+      "AI / LLM",
+      [
+        [
+          "openai",
+          "OpenAI"
+        ],
+        [
+          "groq",
+          "Groq"
+        ],
+        [
+          "gemini",
+          "Gemini"
+        ],
+        [
+          "meta",
+          "Llama"
+        ],
+        [
+          "ollama",
+          "Ollama"
+        ],
+        [
+          "langgraph",
+          "LangGraph"
+        ],
+        [
+          "huggingface",
+          "Hugging Face"
+        ],
+        [
+          "pytorch",
+          "PyTorch"
+        ],
+        [
+          "tensorflow",
+          "TensorFlow"
+        ]
+      ]
+    ],
+    [
+      "BACKEND / DATA",
+      [
+        [
+          "python",
+          "Python"
+        ],
+        [
+          "fastapi",
+          "FastAPI"
+        ],
+        [
+          "flask",
+          "Flask"
+        ],
+        [
+          "postgresql",
+          "PostgreSQL"
+        ],
+        [
+          "mongodb",
+          "MongoDB"
+        ],
+        [
+          "sqlite",
+          "SQLite"
+        ],
+        [
+          "redis",
+          "Redis"
+        ],
+        [
+          "celery",
+          "Celery"
+        ],
+        [
+          "supabase",
+          "Supabase"
+        ],
+        [
+          "neon",
+          "Neon"
+        ]
+      ]
+    ],
+    [
+      "SYSTEMS / CLIENTS",
+      [
+        [
+          "docker",
+          "Docker"
+        ],
+        [
+          "git",
+          "Git"
+        ],
+        [
+          "github",
+          "GitHub"
+        ],
+        [
+          "githubactions",
+          "GitHub Actions"
+        ],
+        [
+          "jsonwebtokens",
+          "JWT"
+        ],
+        [
+          "react",
+          "React"
+        ],
+        [
+          "qt",
+          "PyQt"
+        ]
+      ]
+    ]
   ]
 }
